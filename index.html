@@ -1,0 +1,2449 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b14">
+    <meta name="description"
+          content="Интерактивная карта IT-профессий, ролей и жизненного цикла программного продукта.">
+    <meta name="author" content="Artyk">
+
+    <title>IT Roles — Карта IT-индустрии | Premium v2.0</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@400;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ======================================================
+     GLOBAL INTERFACE
+======================================================= -->
+
+<div id="app-background" aria-hidden="true">
+    <canvas id="particle-canvas"></canvas>
+    <div class="background-grid"></div>
+    <div class="ambient-glow glow-blue"></div>
+    <div class="ambient-glow glow-purple"></div>
+    <div class="ambient-glow glow-cyan"></div>
+    <div class="noise-overlay"></div>
+</div>
+
+<div id="loading-screen" hidden>
+    <div class="loader-core"></div>
+    <div class="loader-title">IT ROLES</div>
+    <div class="loader-status">Initializing experience...</div>
+    <div class="loader-track">
+        <div id="loader-progress"></div>
+    </div>
+</div>
+
+<header class="app-header" id="app-header">
+    <a class="brand" href="#/home" aria-label="На главный слайд">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span class="brand-name">IT<span>ROLES</span></span>
+        <span class="version-tag">V2.0</span>
+    </a>
+
+    <div class="header-status">
+        <span class="status-dot"></span>
+        <span>ENGINEERING KNOWLEDGE SYSTEM</span>
+    </div>
+
+    <nav class="toolbar" aria-label="Управление презентацией">
+        <button id="btn-menu" type="button"
+                title="Оглавление" aria-label="Оглавление">
+            ☰
+        </button>
+
+        <button id="btn-sound" type="button"
+                title="Звук" aria-label="Звуковые эффекты"
+                aria-pressed="false">
+            ♪
+        </button>
+
+        <button id="btn-theme" type="button"
+                title="Тема" aria-label="Изменить тему">
+            ◐
+        </button>
+
+        <button id="btn-fullscreen" type="button"
+                title="Полноэкранный режим"
+                aria-label="Полноэкранный режим">
+            ⛶
+        </button>
+    </nav>
+</header>
+
+<!-- ======================================================
+     REVEAL PRESENTATION
+======================================================= -->
+
+<main class="reveal">
+<div class="slides">
+
+<!-- ======================================================
+     01 — HERO
+======================================================= -->
+
+<section id="home" data-chapter="intro" data-accent="blue">
+
+    <div class="slide-content hero-slide">
+
+        <div class="eyebrow">
+            SOFTWARE ENGINEERING / INTERACTIVE GUIDE
+        </div>
+
+        <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="orbit-core">&lt;/&gt;</div>
+
+            <span class="orbit-node node-product">PM</span>
+            <span class="orbit-node node-design">UX</span>
+            <span class="orbit-node node-code">DEV</span>
+            <span class="orbit-node node-quality">QA</span>
+            <span class="orbit-node node-ops">OPS</span>
+        </div>
+
+        <h1 class="hero-title">
+            Карта <span class="gradient-text">IT-ролей</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            От идеи до готового программного продукта
+        </p>
+
+        <div class="hero-description">
+            Пять зон ответственности, инженерные профессии,
+            практические симуляторы и путь от идеи до релиза.
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-card">
+                <strong data-counter="5">5</strong>
+                <span>Слоёв проекта</span>
+            </div>
+
+            <div class="stat-card">
+                <strong data-counter="30">30</strong>
+                <span>Слайдов</span>
+            </div>
+
+            <div class="stat-card">
+                <strong data-counter="6">6</strong>
+                <span>Уровней сложности</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>AI</strong>
+                <span>Новый инструмент</span>
+            </div>
+        </div>
+
+        <button class="primary-button"
+                data-goto="agenda" type="button">
+            Начать исследование →
+        </button>
+
+        <div class="hero-footer">
+            <span>Подготовил: Artyk</span>
+            <span>IT EDUCATION · 2026</span>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Представить IT-проект как систему ответственности,
+        а не просто набор профессий.
+        Цель занятия: научиться определять владельца ответственности, а не запоминать названия должностей.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     02 — AGENDA
+======================================================= -->
+
+<section id="agenda" data-chapter="intro" data-accent="blue">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">02 / NAVIGATION</div>
+        <h2>Карта <span class="gradient-text">исследования</span></h2>
+
+        <p class="slide-lead">
+            Выберите направление: от фундаментальных ролей до практических лабораторий и проверки знаний.
+        </p>
+
+        <div class="agenda-grid">
+
+            <button type="button" class="agenda-card" data-goto="hats">
+                <span class="card-index">01</span>
+                <strong>Фундамент</strong>
+                <small>Роли, ответственность, жизненный цикл</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="product">
+                <span class="card-index">02</span>
+                <strong>Product & Business</strong>
+                <small>Цели, стратегия, управление</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="analysis">
+                <span class="card-index">03</span>
+                <strong>Analysis & Design</strong>
+                <small>Требования и интерфейсы</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="engineering">
+                <span class="card-index">04</span>
+                <strong>Engineering</strong>
+                <small>Разработка и архитектура</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="quality">
+                <span class="card-index">05</span>
+                <strong>Quality & Security</strong>
+                <small>Тестирование и защита</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="infrastructure">
+                <span class="card-index">06</span>
+                <strong>Infrastructure</strong>
+                <small>Деплой и надёжность</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="data">
+                <span class="card-index">07</span>
+                <strong>Data & AI</strong>
+                <small>Данные и интеллектуальные системы</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="team-builder">
+                <span class="card-index">08</span>
+                <strong>Team Builder</strong>
+                <small>Организация команды</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="solo">
+                <span class="card-index">09</span>
+                <strong>Solo Development</strong>
+                <small>Самостоятельная разработка</small>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="quiz">
+                <span class="card-index">10</span>
+                <strong>Knowledge Check</strong>
+                <small>Проверка знаний и выводы</small>
+            </button>
+
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Маршрут: сначала фундамент, затем профессии, затем практические симуляторы. В конце предложите аудитории назвать роль, которую она хотела бы изучить.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     03 — CONCEPT OF HATS
+======================================================= -->
+
+<section id="hats" data-chapter="foundation" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">03 / CORE CONCEPT</div>
+
+        <h2>Роли — это <span class="gradient-text">шляпы</span></h2>
+
+        <p class="slide-lead">
+            Проекту необходимы закрытые зоны ответственности,
+            а не фиксированное количество должностей.
+        </p>
+
+        <div class="cards-grid three-columns">
+
+            <article class="glass-card fragment fade-up">
+                <div class="card-symbol">01</div>
+                <h3>Роль</h3>
+                <p>Конкретная ответственность внутри проекта.</p>
+                <div class="example-box">
+                    Например: проверить сценарий входа и зафиксировать дефект.
+                </div>
+            </article>
+
+            <article class="glass-card fragment fade-up">
+                <div class="card-symbol">02</div>
+                <h3>Человек</h3>
+                <p>Исполнитель, который может совмещать несколько ролей.</p>
+                <div class="example-box">
+                    Например: написать функцию, затем отдельно проверить её.
+                </div>
+            </article>
+
+            <article class="glass-card fragment fade-up">
+                <div class="card-symbol">03</div>
+                <h3>Должность</h3>
+                <p>Официальное название позиции в организации.</p>
+                <div class="example-box">
+                    Например: Software Engineer.
+                </div>
+            </article>
+
+        </div>
+
+        <div class="insight-banner fragment fade-up">
+            <span class="insight-label">KEY IDEA</span>
+            <p>
+                Один человек может выполнять несколько функций.
+                Но ни одна важная ответственность не должна оставаться без владельца.
+            </p>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Пример: в учебной викторине один разработчик пишет сервер и проверяет ответы. При проверке он выполняет другую роль, хотя должность не меняется.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     04 — FIVE LAYERS
+======================================================= -->
+
+<section id="layers" data-chapter="foundation" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">04 / PROJECT FRAMEWORK</div>
+        <h2>Пять слоёв <span class="gradient-text">IT-проекта</span></h2>
+
+        <div class="layer-stack">
+
+            <article class="layer-card fragment fade-up" data-layer="product">
+                <span class="layer-number">01</span>
+                <div>
+                    <h3>Зачем?</h3>
+                    <p>Product & Business</p>
+                </div>
+                <span>Ценность и аудитория</span>
+            </article>
+
+            <article class="layer-card fragment fade-up" data-layer="design">
+                <span class="layer-number">02</span>
+                <div>
+                    <h3>Что?</h3>
+                    <p>Analysis & Design</p>
+                </div>
+                <span>Требования и интерфейсы</span>
+            </article>
+
+            <article class="layer-card fragment fade-up" data-layer="engineering">
+                <span class="layer-number">03</span>
+                <div>
+                    <h3>Как?</h3>
+                    <p>Engineering & Architecture</p>
+                </div>
+                <span>Реализация системы</span>
+            </article>
+
+            <article class="layer-card fragment fade-up" data-layer="quality">
+                <span class="layer-number">04</span>
+                <div>
+                    <h3>Работает ли?</h3>
+                    <p>Quality & Security</p>
+                </div>
+                <span>Качество и безопасность</span>
+            </article>
+
+            <article class="layer-card fragment fade-up" data-layer="operations">
+                <span class="layer-number">05</span>
+                <div>
+                    <h3>Где живёт?</h3>
+                    <p>Infrastructure & Operations</p>
+                </div>
+                <span>Эксплуатация и развитие</span>
+            </article>
+
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Пример передачи результата: цель продукта → сценарий пользователя → реализация → проверка → публикация и поддержка.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     05 — LIFECYCLE
+======================================================= -->
+
+<section id="lifecycle" data-chapter="foundation" data-accent="cyan">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">05 / PRODUCT LIFECYCLE</div>
+
+        <h2>Жизненный цикл <span class="gradient-text">продукта</span></h2>
+
+        <div class="lifecycle-track" id="lifecycle-track">
+
+            <button type="button" class="lifecycle-node active" data-stage="0">
+                <span>01</span>
+                <strong>Идея</strong>
+            </button>
+
+            <button type="button" class="lifecycle-node" data-stage="1">
+                <span>02</span>
+                <strong>Анализ</strong>
+            </button>
+
+            <button type="button" class="lifecycle-node" data-stage="2">
+                <span>03</span>
+                <strong>Дизайн</strong>
+            </button>
+
+            <button type="button" class="lifecycle-node" data-stage="3">
+                <span>04</span>
+                <strong>Разработка</strong>
+            </button>
+
+            <button type="button" class="lifecycle-node" data-stage="4">
+                <span>05</span>
+                <strong>Проверка</strong>
+            </button>
+
+            <button type="button" class="lifecycle-node" data-stage="5">
+                <span>06</span>
+                <strong>Релиз</strong>
+            </button>
+
+            <button type="button" class="lifecycle-node" data-stage="6">
+                <span>07</span>
+                <strong>Поддержка</strong>
+            </button>
+
+        </div>
+
+        <div class="interactive-panel" id="lifecycle-detail"
+             aria-live="polite">
+            <span class="panel-label">STAGE 01</span>
+            <h3 id="lifecycle-title">Идея продукта</h3>
+            <p id="lifecycle-description">
+                Определение проблемы, аудитории и ценности будущего решения.
+            </p>
+            <div id="lifecycle-roles" class="chip-list">
+                <span class="chip">Founder</span>
+                <span class="chip">Product Manager</span>
+            </div>
+        </div>
+
+        <div class="control-row">
+            <button type="button" class="secondary-button" id="lifecycle-play">
+                ▶ Запустить цикл
+            </button>
+            <button type="button" class="secondary-button" id="lifecycle-reset">
+                Сбросить
+            </button>
+        </div>
+
+        <p class="footnote">
+            Этапы могут повторяться и выполняться параллельно.
+            Разработка не всегда является линейным процессом.
+        </p>
+
+    </div>
+
+    <aside class="notes">
+        После обратной связи команда возвращается к анализу. Семь этапов — учебная модель, а не обязательный порядок работы.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     06 — PRODUCT AND BUSINESS
+======================================================= -->
+
+<section id="product" data-chapter="product" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">06 / PRODUCT & BUSINESS</div>
+        <h2>Кто определяет <span class="gradient-text">направление?</span></h2>
+
+        <div class="cards-grid two-columns">
+
+            <article class="role-card">
+                <span class="role-category">STRATEGY</span>
+                <h3>Founder / CEO</h3>
+                <p>Стратегическое направление и устойчивость организации.</p>
+                <span class="role-output">Результат: видение продукта</span>
+            </article>
+
+            <article class="role-card">
+                <span class="role-category">PRODUCT</span>
+                <h3>Product Manager</h3>
+                <p>Проверяет потребности аудитории, гипотезы и приоритеты по метрикам.</p>
+                <span class="role-output">Результат: стратегия, гипотезы и метрики</span>
+            </article>
+
+            <article class="role-card">
+                <span class="role-category">BACKLOG</span>
+                <h3>Product Owner</h3>
+                <p>Управление приоритетами продуктового бэклога.</p>
+                <span class="role-output">Результат: упорядоченные задачи</span>
+            </article>
+
+            <article class="role-card">
+                <span class="role-category">DELIVERY</span>
+                <h3>Project Manager</h3>
+                <p>Сроки, ресурсы, риски и зависимости проекта.</p>
+                <span class="role-output">Результат: план, сроки и управление рисками</span>
+            </article>
+
+            <article class="role-card">
+                <span class="role-category">PROCESS</span>
+                <h3>Scrum Master</h3>
+                <p>Помощь команде в организации Scrum и устранении препятствий.</p>
+                <span class="role-output">Результат: улучшение процесса</span>
+            </article>
+
+            <article class="role-card">
+                <span class="role-category">TRANSFORMATION</span>
+                <h3>Agile Coach</h3>
+                <p>Развитие гибких подходов к работе команд.</p>
+                <span class="role-output">Результат: адаптивная организация</span>
+            </article>
+
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Пример: команда расписания выбирает быстрый доступ к занятиям вместо второстепенных украшений. Product Owner упорядочивает задачи, Project Manager согласует сроки.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     07 — PRODUCT VS PROJECT
+======================================================= -->
+
+<section id="manager-comparison" data-chapter="product" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">07 / ROLE COMPARISON</div>
+        <h2>Product Manager <span class="versus">VS</span> Project Manager</h2>
+
+        <div class="comparison-grid">
+
+            <article class="comparison-card product-side">
+                <span class="comparison-label">PRODUCT</span>
+                <h3>Правильный продукт</h3>
+
+                <dl>
+                    <dt>Главный вопрос</dt>
+                    <dd>Что нужно пользователю?</dd>
+
+                    <dt>Фокус</dt>
+                    <dd>Ценность и развитие продукта</dd>
+
+                    <dt>Инструменты</dt>
+                    <dd>Гипотезы, исследования, метрики</dd>
+
+                    <dt>Результат</dt>
+                    <dd>Полезное решение проблемы</dd>
+                </dl>
+            </article>
+
+            <article class="comparison-card project-side">
+                <span class="comparison-label">PROJECT</span>
+                <h3>Правильное исполнение</h3>
+
+                <dl>
+                    <dt>Главный вопрос</dt>
+                    <dd>Как завершить проект?</dd>
+
+                    <dt>Фокус</dt>
+                    <dd>Сроки, ресурсы и риски</dd>
+
+                    <dt>Инструменты</dt>
+                    <dd>Планы, графики, координация</dd>
+
+                    <dt>Результат</dt>
+                    <dd>Выполненные обязательства</dd>
+                </dl>
+            </article>
+
+        </div>
+
+        <div class="insight-banner">
+            <span class="insight-label">EXAMPLE</span>
+            <p>
+                Пример: студентам нужен быстрый доступ к расписанию.
+                Product Manager проверяет потребность, Project Manager организует реализацию.
+            </p>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Сценарий: пользователи не находят расписание. Product Manager проверяет потребность, Project Manager организует работу над согласованным решением.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     08 — EXECUTIVE ROLES
+======================================================= -->
+
+<section id="executives" data-chapter="product" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">08 / EXECUTIVE LEVEL</div>
+        <h2>Стратегическое <span class="gradient-text">управление</span></h2>
+
+        <div class="executive-map">
+
+            <article class="executive-root glass-card">
+                <span class="executive-code">CEO</span>
+                <h3>Chief Executive Officer</h3>
+                <p>Общее руководство организацией</p>
+            </article>
+
+            <div class="organization-connector" aria-hidden="true"></div>
+
+            <div class="cards-grid three-columns">
+
+                <article class="glass-card">
+                    <span class="executive-code">CTO</span>
+                    <h3>Technology</h3>
+                    <p>Техническая стратегия и развитие технологий.</p>
+                </article>
+
+                <article class="glass-card">
+                    <span class="executive-code">CPO</span>
+                    <h3>Product</h3>
+                    <p>Продуктовая стратегия и портфель продуктов.</p>
+                </article>
+
+                <article class="glass-card">
+                    <span class="executive-code">CIO</span>
+                    <h3>Information</h3>
+                    <p>Информационные системы организации.</p>
+                </article>
+
+            </div>
+
+        </div>
+
+        <p class="footnote">
+            Схема условная. Реальная структура руководства зависит от компании.
+        </p>
+
+    </div>
+
+    <aside class="notes">
+        CTO отвечает за техническое направление, CPO — за продукт, CIO — за информационные системы организации. Границы зависят от компании.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     09 — ANALYTICS
+======================================================= -->
+
+<section id="analysis" data-chapter="design" data-accent="blue">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">09 / REQUIREMENTS ENGINEERING</div>
+        <h2>От проблемы <span class="gradient-text">к требованиям</span></h2>
+
+        <div class="cards-grid three-columns">
+
+            <article class="glass-card">
+                <span class="role-category">BUSINESS</span>
+                <h3>Business Analyst</h3>
+                <p>
+                    Изучает процессы заказчика,
+                    выявляет потребности и формулирует требования.
+                </p>
+                <div class="chip-list">
+                    <span class="chip">Requirements</span>
+                    <span class="chip">Processes</span>
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <span class="role-category">SYSTEM</span>
+                <h3>System Analyst</h3>
+                <p>
+                    Описывает техническое взаимодействие компонентов,
+                    структуры данных и интеграции.
+                </p>
+                <div class="chip-list">
+                    <span class="chip">API</span>
+                    <span class="chip">UML</span>
+                    <span class="chip">Data</span>
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <span class="role-category">RESEARCH</span>
+                <h3>UX Researcher</h3>
+                <p>
+                    Исследует поведение пользователей,
+                    их задачи и затруднения.
+                </p>
+                <div class="chip-list">
+                    <span class="chip">Interviews</span>
+                    <span class="chip">Research</span>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="pipeline">
+            <span>Проблема</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Требования</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Спецификация</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Реализация</span>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Пример требования: студент открывает расписание своей группы. Критерий приёмки: при выборе группы отображаются её занятия, а пустое расписание объясняется сообщением.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     10 — DESIGN
+======================================================= -->
+
+<section id="design" data-chapter="design" data-accent="blue">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">10 / USER EXPERIENCE</div>
+        <h2>Дизайн — больше, <span class="gradient-text">чем внешний вид</span></h2>
+
+        <div class="cards-grid two-columns">
+
+            <article class="glass-card">
+                <h3>UX Designer</h3>
+                <p>Пользовательские сценарии и удобство взаимодействия.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>UI Designer</h3>
+                <p>Визуальные компоненты, композиция и состояния интерфейса.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Product Designer</h3>
+                <p>Связь пользовательского опыта с задачами продукта.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Design System Lead</h3>
+                <p>Единые компоненты и правила визуального оформления.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Technical Writer</h3>
+                <p>Понятная техническая документация.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Content Designer</h3>
+                <p>Тексты интерфейса, подсказки и сообщения об ошибках.</p>
+            </article>
+
+        </div>
+
+        <div class="design-system-demo">
+            <span class="demo-label">DESIGN SYSTEM</span>
+            <button class="primary-button" type="button">Primary</button>
+            <button class="secondary-button" type="button">Secondary</button>
+            <button class="secondary-button" type="button" disabled>Disabled</button>
+            <span class="chip">Component</span>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Попросите аудиторию сравнить пустой экран, загрузку, ошибку и успешный результат. Все четыре состояния относятся к проектированию интерфейса.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     11 — SOFTWARE ENGINEERING
+======================================================= -->
+
+<section id="engineering" data-chapter="engineering" data-accent="cyan">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">11 / SOFTWARE ENGINEERING</div>
+        <h2>Мир <span class="gradient-text">разработки</span></h2>
+
+        <div class="cards-grid three-columns">
+
+            <article class="role-card">
+                <span class="card-symbol">WEB</span>
+                <h3>Frontend</h3>
+                <p>Интерфейс браузерного приложения: формы, состояния и взаимодействие.</p>
+                <span class="role-output">HTML · CSS · JavaScript</span>
+            </article>
+
+            <article class="role-card">
+                <span class="card-symbol">API</span>
+                <h3>Backend</h3>
+                <p>Серверная логика: проверка запросов, правила продукта и интеграции.</p>
+                <span class="role-output">Python · Java · Go</span>
+            </article>
+
+            <article class="role-card">
+                <span class="card-symbol">FULL</span>
+                <h3>Fullstack</h3>
+                <p>Реализация функций на клиенте и сервере.</p>
+                <span class="role-output">Client + Server</span>
+            </article>
+
+            <article class="role-card">
+                <span class="card-symbol">APP</span>
+                <h3>Mobile</h3>
+                <p>Приложения для мобильных устройств.</p>
+                <span class="role-output">Android · iOS</span>
+            </article>
+
+            <article class="role-card">
+                <span class="card-symbol">SYS</span>
+                <h3>Desktop / Embedded</h3>
+                <p>Программы для ПК и встраиваемых устройств.</p>
+                <span class="role-output">C++ · Rust · C</span>
+            </article>
+
+            <article class="role-card">
+                <span class="card-symbol">GAME</span>
+                <h3>Game Development</h3>
+                <p>Игровые механики, физика и графика.</p>
+                <span class="role-output">Godot · Unity · Unreal</span>
+            </article>
+
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Пример: frontend отображает вопрос викторины, backend принимает ответ и рассчитывает результат. Fullstack может реализовать обе части.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     12 — CLIENT SERVER
+======================================================= -->
+
+<section id="fullstack" data-chapter="engineering" data-accent="cyan">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">12 / CLIENT–SERVER MODEL</div>
+        <h2>Как взаимодействуют <span class="gradient-text">компоненты?</span></h2>
+
+        <div class="architecture-flow" id="request-flow">
+
+            <div class="architecture-node" data-request-node="client">
+                <span class="node-icon">UI</span>
+                <h3>Frontend</h3>
+                <p>Интерфейс пользователя</p>
+            </div>
+
+            <div class="connection-line">
+                <span>HTTP</span>
+                <div class="data-packet"></div>
+                <span>⇄</span>
+            </div>
+
+            <div class="architecture-node" data-request-node="server">
+                <span class="node-icon">API</span>
+                <h3>Backend</h3>
+                <p>Обработка запроса</p>
+            </div>
+
+            <div class="connection-line">
+                <span>SQL</span>
+                <div class="data-packet"></div>
+                <span>⇄</span>
+            </div>
+
+            <div class="architecture-node" data-request-node="database">
+                <span class="node-icon">DB</span>
+                <h3>Database</h3>
+                <p>Хранение данных</p>
+            </div>
+
+        </div>
+
+        <div class="terminal-panel">
+            <div class="terminal-header">
+                <span class="terminal-dots">● ● ●</span>
+                <span>request-simulator.log</span>
+            </div>
+
+            <pre id="request-log" aria-live="polite">[SYSTEM] Ожидание запроса...</pre>
+        </div>
+
+        <button type="button" class="primary-button" id="simulate-request">
+            Симулировать запрос →
+        </button>
+
+        <p class="footnote">
+            Учебная симуляция: HTTP связывает клиент и сервер, SQL — пример работы с БД. Реальный запрос не выполняется.
+        </p>
+
+    </div>
+
+    <aside class="notes">
+        Симуляция показывает условный обмен. HTTP связывает клиент с сервером, SQL может использоваться сервером для работы с реляционной БД. Не каждый API обращается к БД.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     13 — ARCHITECTURE
+======================================================= -->
+
+<section id="architecture" data-chapter="engineering" data-accent="cyan">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">13 / SOFTWARE ARCHITECTURE</div>
+        <h2>Архитектура <span class="gradient-text">системы</span></h2>
+
+        <div class="cards-grid two-columns">
+
+            <article class="glass-card">
+                <h3>Software Architect</h3>
+                <p>Определяет структуру программной системы.</p>
+                <div class="chip-list">
+                    <span class="chip">Components</span>
+                    <span class="chip">Interfaces</span>
+                    <span class="chip">Patterns</span>
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <h3>Solution Architect</h3>
+                <p>Проектирует техническое решение конкретной задачи.</p>
+                <div class="chip-list">
+                    <span class="chip">Integration</span>
+                    <span class="chip">Technology</span>
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <h3>Enterprise Architect</h3>
+                <p>Согласует архитектуру систем на уровне организации.</p>
+                <div class="chip-list">
+                    <span class="chip">Strategy</span>
+                    <span class="chip">Systems</span>
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <h3>Архитектурные решения</h3>
+                <p>
+                    Границы компонентов, зависимости,
+                    хранение данных и требования к надёжности.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="insight-banner">
+            <span class="insight-label">PRINCIPLE</span>
+            <p>
+                Сложность архитектуры должна соответствовать
+                реальным потребностям проекта.
+            </p>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Для небольшого приложения простая архитектура часто достаточна. Обосновывайте усложнение измеримыми потребностями, а не модой.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     14 — ENGINEERING LEADERSHIP
+======================================================= -->
+
+<section id="leadership" data-chapter="engineering" data-accent="cyan">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">14 / ENGINEERING LEADERSHIP</div>
+        <h2>Tech Lead <span class="versus">VS</span> Engineering Manager</h2>
+
+        <div class="comparison-grid">
+
+            <article class="comparison-card">
+                <span class="comparison-label">TECHNICAL</span>
+                <h3>Tech Lead</h3>
+
+                <ul class="feature-list">
+                    <li>Технические решения</li>
+                    <li>Стандарты разработки</li>
+                    <li>Code Review</li>
+                    <li>Архитектурная согласованность</li>
+                    <li>Управление техническим долгом</li>
+                </ul>
+
+                <div class="example-box">
+                    Лидерство через техническую экспертизу.
+                </div>
+            </article>
+
+            <article class="comparison-card">
+                <span class="comparison-label">PEOPLE</span>
+                <h3>Engineering Manager</h3>
+
+                <ul class="feature-list">
+                    <li>Развитие инженеров</li>
+                    <li>Организация команды</li>
+                    <li>Найм сотрудников</li>
+                    <li>Рабочие процессы</li>
+                    <li>Коммуникация и координация</li>
+                </ul>
+
+                <div class="example-box">
+                    Лидерство через управление людьми.
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Tech Lead помогает выбрать техническое решение; Engineering Manager помогает организовать работу и развитие команды. Эти функции могут совмещаться.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     15 — QUALITY ASSURANCE
+======================================================= -->
+
+<section id="quality" data-chapter="quality" data-accent="amber">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">15 / QUALITY ASSURANCE</div>
+        <h2>Работает — не значит <span class="gradient-text">готово</span></h2>
+
+        <div class="cards-grid three-columns">
+
+            <article class="glass-card">
+                <h3>QA Manual</h3>
+                <p>Проверка сценариев, граничных случаев и воспроизводимости дефектов.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>QA Automation / SDET</h3>
+                <p>Автоматизация проверок программного продукта.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Performance Engineer</h3>
+                <p>Скорость, стабильность и поведение под нагрузкой.</p>
+            </article>
+
+        </div>
+
+        <div class="testing-pyramid">
+
+            <div class="pyramid-level level-e2e">
+                <strong>E2E Tests</strong>
+                <span>Полный сценарий пользователя</span>
+            </div>
+
+            <div class="pyramid-level level-integration">
+                <strong>Integration Tests</strong>
+                <span>Взаимодействие API и хранилища</span>
+            </div>
+
+            <div class="pyramid-level level-unit">
+                <strong>Unit Tests</strong>
+                <span>Функции и модули: например, расчёт баллов</span>
+            </div>
+
+        </div>
+
+        <div class="insight-banner">
+            <span class="insight-label">QUALITY RULE</span>
+            <p>
+                Чем выше последствия ошибки,
+                тем важнее независимая проверка.
+            </p>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Пример: unit-тест проверяет расчёт баллов, интеграционный тест — сохранение ответа, E2E — прохождение викторины пользователем.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     16 — CYBERSECURITY
+======================================================= -->
+
+<section id="security" data-chapter="quality" data-accent="amber">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">16 / CYBERSECURITY</div>
+        <h2>Безопасность <span class="gradient-text">по проекту</span></h2>
+
+        <div class="cards-grid three-columns">
+
+            <article class="role-card">
+                <h3>Security Engineer</h3>
+                <p>Защита систем, сетей и доступов.</p>
+            </article>
+
+            <article class="role-card">
+                <h3>AppSec Engineer</h3>
+                <p>Безопасность приложений и зависимостей.</p>
+            </article>
+
+            <article class="role-card">
+                <h3>Pentester / Red Team</h3>
+                <p>Разрешённая проверка защищённости систем.</p>
+            </article>
+
+            <article class="role-card">
+                <h3>SOC Analyst / Blue Team</h3>
+                <p>Обнаружение угроз и реагирование на события.</p>
+            </article>
+
+            <article class="role-card">
+                <h3>DevSecOps</h3>
+                <p>Интеграция проверок безопасности в разработку.</p>
+            </article>
+
+            <article class="role-card">
+                <h3>Privacy / Compliance</h3>
+                <p>Приватность и соблюдение применимых требований.</p>
+            </article>
+
+        </div>
+
+        <div class="security-principles">
+            <span class="chip">Least Privilege</span>
+            <span class="chip">Secure Defaults</span>
+            <span class="chip">Code Review</span>
+            <span class="chip">Dependency Checks</span>
+            <span class="chip">Data Protection</span>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Обсудите минимальные права, отсутствие секретов в репозитории и проверку зависимостей. Проверки чужих систем допустимы только с разрешения.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     17 — INFRASTRUCTURE
+======================================================= -->
+
+<section id="infrastructure" data-chapter="operations" data-accent="green">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">17 / INFRASTRUCTURE & OPERATIONS</div>
+        <h2>Где <span class="gradient-text">живёт продукт?</span></h2>
+
+        <div class="cards-grid three-columns">
+
+            <article class="glass-card">
+                <h3>DevOps</h3>
+                <p>Автоматизация сборки, проверки и доставки изменений.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>SRE</h3>
+                <p>Надёжность сервисов и работа с инцидентами.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Platform Engineer</h3>
+                <p>Внутренние платформы для команд разработки.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Cloud Engineer</h3>
+                <p>Проектирование и эксплуатация облачных ресурсов.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>System / Network Engineer</h3>
+                <p>Серверы, сети и системная инфраструктура.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>DBA</h3>
+                <p>Производительность, резервирование и восстановление БД.</p>
+            </article>
+
+        </div>
+
+        <div class="pipeline ci-pipeline">
+            <span>Git Push</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Build</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Test</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Deploy</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Monitor</span>
+        </div>
+
+        <p class="footnote">
+            Release Manager координирует выпуск версий продукта.
+        </p>
+
+    </div>
+
+    <aside class="notes">
+        Сборка не равна публикации: перед выпуском полезны тесты, после выпуска — наблюдение за ошибками и план восстановления.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     18 — DATA ENGINEERING
+======================================================= -->
+
+<section id="data" data-chapter="data-ai" data-accent="blue">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">18 / DATA ECOSYSTEM</div>
+        <h2>Данные как <span class="gradient-text">ресурс</span></h2>
+
+        <div class="cards-grid two-columns">
+
+            <article class="role-card">
+                <h3>Data Engineer</h3>
+                <p>Сбор, преобразование, перемещение и хранение данных.</p>
+            </article>
+
+            <article class="role-card">
+                <h3>Data / Product Analyst</h3>
+                <p>Анализ поведения пользователей и метрик продукта.</p>
+            </article>
+
+            <article class="role-card">
+                <h3>BI Developer</h3>
+                <p>Отчётность и информационные панели для бизнеса.</p>
+            </article>
+
+            <article class="role-card">
+                <h3>Data Scientist</h3>
+                <p>Статистика, модели и поиск закономерностей.</p>
+            </article>
+
+        </div>
+
+        <div class="data-pipeline">
+            <div class="data-stage">Источники</div>
+            <span>→</span>
+            <div class="data-stage">Обработка</div>
+            <span>→</span>
+            <div class="data-stage">Хранение</div>
+            <span>→</span>
+            <div class="data-stage">Анализ</div>
+            <span>→</span>
+            <div class="data-stage">Решения</div>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Пример: число завершённых викторин — метрика. Data Engineer обеспечивает данные, Analyst объясняет изменения, BI Developer показывает результат.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     19 — AI ENGINEERING
+======================================================= -->
+
+<section id="ai-engineering" data-chapter="data-ai" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">19 / ARTIFICIAL INTELLIGENCE</div>
+        <h2>Инженерия <span class="gradient-text">AI-систем</span></h2>
+
+        <div class="cards-grid three-columns">
+
+            <article class="glass-card">
+                <h3>ML Engineer</h3>
+                <p>
+                    Интеграция моделей машинного обучения
+                    в реальные программные продукты.
+                </p>
+            </article>
+
+            <article class="glass-card">
+                <h3>MLOps Engineer</h3>
+                <p>
+                    Развёртывание, мониторинг и обновление моделей.
+                </p>
+            </article>
+
+            <article class="glass-card">
+                <h3>AI / LLM Engineer</h3>
+                <p>
+                    Разработка функций на основе языковых моделей.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="cards-grid two-columns">
+
+            <article class="glass-card compact-card">
+                <h3>RAG</h3>
+                <p>Генерация ответа с использованием найденных документов.</p>
+            </article>
+
+            <article class="glass-card compact-card">
+                <h3>AI Agents</h3>
+                <p>Системы, использующие модели и инструменты для выполнения задач.</p>
+            </article>
+
+        </div>
+
+        <div class="pipeline">
+            <span>Данные</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Модель</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Приложение</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Оценка качества</span>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        RAG добавляет найденный контекст, но не гарантирует достоверность. Оценка качества и проверка источников остаются необходимыми.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     20 — SUPPORT
+======================================================= -->
+
+<section id="support" data-chapter="operations" data-accent="green">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">20 / POST-RELEASE OPERATIONS</div>
+        <h2>Жизнь продукта <span class="gradient-text">после релиза</span></h2>
+
+        <div class="cards-grid two-columns">
+
+            <article class="glass-card">
+                <h3>Support L1 / L2 / L3</h3>
+                <p>Поддержка пользователей и диагностика проблем.</p>
+                <div class="chip-list">
+                    <span class="chip">L1: обращения</span>
+                    <span class="chip">L2: диагностика</span>
+                    <span class="chip">L3: экспертиза</span>
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <h3>Customer Success</h3>
+                <p>Помогает клиентам получать пользу от продукта.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Integration Engineer</h3>
+                <p>Интегрирует продукт с внешними системами.</p>
+            </article>
+
+            <article class="glass-card">
+                <h3>Developer Relations</h3>
+                <p>Развивает взаимодействие с сообществом разработчиков.</p>
+            </article>
+
+        </div>
+
+        <div class="pipeline">
+            <span>Feedback</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Backlog</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Improvement</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Release</span>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Пример: пользователь сообщает об ошибке. Поддержка фиксирует проблему, инженер воспроизводит её, команда решает приоритет исправления.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     21 — ROLE EXPLORER
+======================================================= -->
+
+<section id="role-explorer" data-chapter="interactive" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">21 / INTERACTIVE LAB</div>
+        <h2>IT Role <span class="gradient-text">Explorer</span></h2>
+
+        <p class="slide-lead">
+            Найдите профессию, откройте карточку и сравните навыки, ответственность и результат работы.
+        </p>
+
+        <div class="explorer-toolbar">
+
+            <label class="search-field">
+                <span>Поиск профессии</span>
+                <input id="role-search" type="search"
+                       placeholder="Например: Backend, QA, DevOps..."
+                       autocomplete="off">
+            </label>
+
+            <div class="filter-group" id="role-filters" role="group" aria-label="Категории профессий">
+                <button type="button" class="filter-button active" data-filter="all">
+                    Все
+                </button>
+                <button type="button" class="filter-button" data-filter="product">
+                    Product
+                </button>
+                <button type="button" class="filter-button" data-filter="design">
+                    Design
+                </button>
+                <button type="button" class="filter-button" data-filter="engineering">
+                    Engineering
+                </button>
+                <button type="button" class="filter-button" data-filter="quality">
+                    Quality
+                </button>
+                <button type="button" class="filter-button" data-filter="operations">
+                    Operations
+                </button>
+                <button type="button" class="filter-button" data-filter="data">
+                    Data & AI
+                </button>
+            </div>
+
+        </div>
+
+        <div class="explorer-meta">
+            <span id="role-count" aria-live="polite">Каталог профессий</span>
+            <span>ROLE DATABASE</span>
+        </div>
+
+        <div class="role-results" id="role-results">
+            <p>Каталог будет загружен модулем JavaScript.</p>
+        </div>
+
+        <div id="role-detail" class="role-detail" hidden
+             aria-live="polite">
+            <button type="button" id="role-detail-close"
+                    class="close-button"
+                    aria-label="Закрыть описание">
+                ×
+            </button>
+
+            <span id="role-detail-category" class="role-category"></span>
+            <h3 id="role-detail-title"></h3>
+            <p id="role-detail-description"></p>
+            <div id="role-detail-skills" class="chip-list"></div>
+            <div id="role-detail-output"></div>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Предложите найти три профессии из разных категорий и сравнить их результаты работы.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     22 — TEAM BUILDER
+======================================================= -->
+
+<section id="team-builder" data-chapter="interactive" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">22 / TEAM SIMULATOR</div>
+        <h2>Собери свою <span class="gradient-text">IT-команду</span></h2>
+
+        <div class="interactive-panel">
+
+            <div class="range-heading">
+                <label for="team-size">Количество участников</label>
+                <output id="team-size-value" for="team-size">3</output>
+            </div>
+
+            <input type="range" id="team-size"
+                   min="1" max="10" step="1" value="3">
+
+            <div class="range-labels">
+                <span>Solo</span>
+                <span>Startup</span>
+                <span>Team</span>
+            </div>
+
+            <div class="preset-buttons">
+                <button type="button" data-team-size="1">Solo</button>
+                <button type="button" data-team-size="2">Duo</button>
+                <button type="button" data-team-size="3" class="active">MVP</button>
+                <button type="button" data-team-size="5">Startup</button>
+                <button type="button" data-team-size="10">Team</button>
+            </div>
+
+        </div>
+
+        <div class="team-grid" id="team-members">
+
+            <article class="team-member">
+                <span class="member-avatar">01</span>
+                <h3>Frontend</h3>
+                <p>Клиентская часть</p>
+            </article>
+
+            <article class="team-member">
+                <span class="member-avatar">02</span>
+                <h3>Backend + DevOps</h3>
+                <p>Сервер и инфраструктура</p>
+            </article>
+
+            <article class="team-member">
+                <span class="member-avatar">03</span>
+                <h3>Product + Design + QA</h3>
+                <p>Требования и качество</p>
+            </article>
+
+        </div>
+
+        <div class="team-summary" aria-live="polite">
+            <h3 id="team-summary-title">MVP-команда</h3>
+            <p id="team-summary-text">
+                Три участника распределяют основные зоны ответственности.
+            </p>
+            <p id="team-risk">
+                Особое внимание: независимая проверка и безопасность.
+            </p>
+        </div>
+
+        <p class="footnote">
+            Распределение условное: проверьте владельцев требований, разработки, качества и эксплуатации.
+        </p>
+
+    </div>
+
+    <aside class="notes">
+        Проверьте, кто отвечает за требования, разработку, проверку и эксплуатацию. Размер команды сам по себе не гарантирует качество.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     23 — SOLO DEVELOPMENT
+======================================================= -->
+
+<section id="solo" data-chapter="solo" data-accent="cyan">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">23 / SOLO DEVELOPMENT</div>
+        <h2>Один человек. <span class="gradient-text">Много ролей.</span></h2>
+
+        <div class="solo-layout">
+
+            <div class="solo-core">
+                <div class="solo-avatar">&lt;/&gt;</div>
+                <h3>Solo Developer</h3>
+                <span>Ответственность за проект</span>
+            </div>
+
+            <div class="solo-roles">
+
+                <div class="solo-role">Product Manager</div>
+                <div class="solo-role">Business Analyst</div>
+                <div class="solo-role">UI/UX Designer</div>
+                <div class="solo-role">Software Architect</div>
+                <div class="solo-role">Developer</div>
+                <div class="solo-role">QA Engineer</div>
+                <div class="solo-role">DevOps</div>
+                <div class="solo-role">Support</div>
+
+            </div>
+
+        </div>
+
+        <div class="cards-grid three-columns">
+
+            <article class="glass-card compact-card">
+                <h3>Простота</h3>
+                <p>Используй технологии, соответствующие задаче.</p>
+            </article>
+
+            <article class="glass-card compact-card">
+                <h3>Приоритеты</h3>
+                <p>Сначала реализуй основную ценность продукта.</p>
+            </article>
+
+            <article class="glass-card compact-card">
+                <h3>Автоматизация</h3>
+                <p>Сокращай повторяющуюся ручную работу.</p>
+            </article>
+
+            <article class="glass-card compact-card">
+                <h3>Готовые решения</h3>
+                <p>Используй проверенные сервисы там, где это уместно.</p>
+            </article>
+
+            <article class="glass-card compact-card">
+                <h3>Переключение ролей</h3>
+                <p>Выделяй отдельное время для кода и проверки.</p>
+            </article>
+
+            <article class="glass-card compact-card">
+                <h3>Устойчивый темп</h3>
+                <p>Ограничивай количество одновременных задач.</p>
+            </article>
+
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Разделяйте время разработки и проверки. Для задач с высокой ценой ошибки привлекайте независимых специалистов.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     24 — PROJECT COMPLEXITY
+======================================================= -->
+
+<section id="complexity" data-chapter="solo" data-accent="amber">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">24 / COMPLEXITY ASSESSMENT</div>
+        <h2>Уровни сложности <span class="gradient-text">проектов</span></h2>
+
+        <div class="complexity-layout">
+
+            <div class="complexity-levels" id="complexity-levels">
+
+                <button type="button" class="complexity-level active" data-level="0">
+                    <span>00</span>
+                    <strong>Учебный проект</strong>
+                    <small>Скрипт, калькулятор</small>
+                </button>
+
+                <button type="button" class="complexity-level" data-level="1">
+                    <span>01</span>
+                    <strong>Утилита</strong>
+                    <small>Планировщик</small>
+                </button>
+
+                <button type="button" class="complexity-level" data-level="2">
+                    <span>02</span>
+                    <strong>Публичный продукт</strong>
+                    <small>Сайт, приложение</small>
+                </button>
+
+                <button type="button" class="complexity-level" data-level="3">
+                    <span>03</span>
+                    <strong>MVP с оплатой</strong>
+                    <small>Коммерческий сервис</small>
+                </button>
+
+                <button type="button" class="complexity-level" data-level="4">
+                    <span>04</span>
+                    <strong>Серьёзный продукт</strong>
+                    <small>Корпоративный SaaS</small>
+                </button>
+
+                <button type="button" class="complexity-level" data-level="5">
+                    <span>05</span>
+                    <strong>Критичная система</strong>
+                    <small>Высокая цена ошибки</small>
+                </button>
+
+            </div>
+
+            <article class="interactive-panel" id="complexity-detail"
+                     aria-live="polite">
+
+                <span id="complexity-badge" class="panel-label">LEVEL 00</span>
+                <h3 id="complexity-title">Учебный проект</h3>
+
+                <p id="complexity-description">
+                    Небольшой проект для изучения технологий.
+                </p>
+
+                <h4>Необходимые действия</h4>
+                <ul id="complexity-requirements">
+                    <li>Определить задачу</li>
+                    <li>Написать код</li>
+                    <li>Проверить результат</li>
+                    <li>Подготовить README</li>
+                </ul>
+
+                <h4>Внешняя помощь</h4>
+                <p id="complexity-help">
+                    Обычно необязательна.
+                </p>
+
+            </article>
+
+        </div>
+
+        <p class="footnote">
+            Уровни являются учебной классификацией исходного документа.
+        </p>
+
+    </div>
+
+    <aside class="notes">
+        Уровни условны. Оценивайте последствия отказа, чувствительность данных и обязательства перед пользователями, а не только объём кода.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     25 — AI AS ASSISTANT
+======================================================= -->
+
+<section id="ai-assistant" data-chapter="solo" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">25 / HUMAN + AI</div>
+        <h2>AI как <span class="gradient-text">помощник инженера</span></h2>
+
+        <div class="comparison-grid">
+
+            <article class="comparison-card">
+                <span class="comparison-label">AI ASSISTANCE</span>
+                <h3>Что может предложить AI?</h3>
+
+                <ul class="feature-list">
+                    <li>Черновики программного кода</li>
+                    <li>Варианты архитектуры</li>
+                    <li>Тестовые сценарии</li>
+                    <li>Объяснения технологий</li>
+                    <li>Документацию</li>
+                    <li>Идеи улучшения интерфейса</li>
+                </ul>
+            </article>
+
+            <article class="comparison-card">
+                <span class="comparison-label">HUMAN RESPONSIBILITY</span>
+                <h3>Что остаётся человеку?</h3>
+
+                <ul class="feature-list">
+                    <li>Понимание реальной задачи</li>
+                    <li>Выбор приоритетов</li>
+                    <li>Проверка результатов</li>
+                    <li>Технические решения</li>
+                    <li>Ответственность за данные</li>
+                    <li>Оценка последствий</li>
+                </ul>
+            </article>
+
+        </div>
+
+        <div class="pipeline">
+            <span>Task</span>
+            <span class="pipeline-arrow">→</span>
+            <span>AI Draft</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Review</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Test</span>
+            <span class="pipeline-arrow">→</span>
+            <span>Accept</span>
+        </div>
+
+        <div class="insight-banner">
+            <span class="insight-label">AI RULE</span>
+            <p>
+                Используй AI там, где способен оценить и проверить результат.
+            </p>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        AI может предложить черновик требований, тестов или кода. Ответственность за проверку и решение остаётся у человека.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     26 — CASE STUDY
+======================================================= -->
+
+<section id="case-study" data-chapter="practice" data-accent="green">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">26 / PRACTICAL CASE</div>
+        <h2>Создаём <span class="gradient-text">Habit Tracker</span></h2>
+
+        <div class="case-layout">
+
+            <div class="app-mockup">
+
+                <div class="mockup-header">
+                    <span>HABIT TRACKER</span>
+                    <span>DEMO</span>
+                </div>
+
+                <h3>Мои привычки</h3>
+                <p>Сегодня</p>
+
+                <label class="habit-item">
+                    <input type="checkbox" class="demo-habit">
+                    <span>Изучение программирования</span>
+                </label>
+
+                <label class="habit-item">
+                    <input type="checkbox" class="demo-habit">
+                    <span>Чтение</span>
+                </label>
+
+                <label class="habit-item">
+                    <input type="checkbox" class="demo-habit">
+                    <span>Практика английского</span>
+                </label>
+
+                <label class="habit-item">
+                    <input type="checkbox" class="demo-habit">
+                    <span>Работа над проектом</span>
+                </label>
+
+                <div class="progress-track">
+                    <div id="habit-progress"></div>
+                </div>
+
+                <span id="habit-progress-label" aria-live="polite">
+                    Выполнено: 0 из 4
+                </span>
+
+            </div>
+
+            <div class="case-roles">
+
+                <div class="case-row">
+                    <strong>Product</strong>
+                    <span>Создание привычки и отметка выполнения</span>
+                </div>
+
+                <div class="case-row">
+                    <strong>Analyst</strong>
+                    <span>Правила подсчёта серий</span>
+                </div>
+
+                <div class="case-row">
+                    <strong>Designer</strong>
+                    <span>Список привычек и календарь</span>
+                </div>
+
+                <div class="case-row">
+                    <strong>Architect</strong>
+                    <span>Простая структура и хранение данных</span>
+                </div>
+
+                <div class="case-row">
+                    <strong>Developer</strong>
+                    <span>Интерфейс и программная логика</span>
+                </div>
+
+                <div class="case-row">
+                    <strong>QA</strong>
+                    <span>Пустые данные и пограничные сценарии</span>
+                </div>
+
+                <div class="case-row">
+                    <strong>DevOps</strong>
+                    <span>Запуск и резервирование</span>
+                </div>
+
+                <div class="case-row">
+                    <strong>Security</strong>
+                    <span>Защита пользовательских данных</span>
+                </div>
+
+                <div class="case-row">
+                    <strong>Support</strong>
+                    <span>Обратная связь и улучшения</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Попросите отметить привычки, затем обсудить хранение состояния, пустые данные и доступность интерфейса.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     27 — COMMON MISTAKES
+======================================================= -->
+
+<section id="mistakes" data-chapter="practice" data-accent="amber">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">27 / ENGINEERING ANTI-PATTERNS</div>
+        <h2>Ошибки, которые <span class="gradient-text">мешают проекту</span></h2>
+
+        <div class="cards-grid two-columns">
+
+            <article class="mistake-card">
+                <span class="mistake-index">01</span>
+                <h3>Scope Creep</h3>
+                <p>Неконтролируемое увеличение объёма проекта.</p>
+                <span class="solution">Решение: определить границы MVP.</span>
+            </article>
+
+            <article class="mistake-card">
+                <span class="mistake-index">02</span>
+                <h3>Overengineering</h3>
+                <p>Избыточная сложность технических решений.</p>
+                <span class="solution">Решение: выбирать достаточную архитектуру.</span>
+            </article>
+
+            <article class="mistake-card">
+                <span class="mistake-index">03</span>
+                <h3>Missing Documentation</h3>
+                <p>Отсутствие записанных решений и инструкций.</p>
+                <span class="solution">Решение: поддерживать README и документацию.</span>
+            </article>
+
+            <article class="mistake-card">
+                <span class="mistake-index">04</span>
+                <h3>Insufficient Testing</h3>
+                <p>Проверка только успешных сценариев.</p>
+                <span class="solution">Решение: тестировать ошибки и крайние случаи.</span>
+            </article>
+
+            <article class="mistake-card">
+                <span class="mistake-index">05</span>
+                <h3>Security Neglect</h3>
+                <p>Игнорирование доступа, секретов и резервных копий.</p>
+                <span class="solution">Решение: учитывать безопасность заранее.</span>
+            </article>
+
+            <article class="mistake-card">
+                <span class="mistake-index">06</span>
+                <h3>Role Overload</h3>
+                <p>Попытка одновременно закрывать все задачи.</p>
+                <span class="solution">Решение: приоритеты и помощь специалистов.</span>
+            </article>
+
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Разберите ошибку как причину, наблюдаемое последствие и способ предотвращения.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     28 — RELEASE CHECKLIST
+======================================================= -->
+
+<section id="release-checklist" data-chapter="practice" data-accent="green">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">28 / RELEASE READINESS</div>
+        <h2>Готов ли проект <span class="gradient-text">к запуску?</span></h2>
+
+        <div class="checklist-layout">
+
+            <div class="release-checklist" id="release-checklist-items">
+
+                <label class="checklist-item">
+                    <input type="checkbox" data-check="purpose">
+                    <span>Определены аудитория и ценность продукта</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" data-check="scenario">
+                    <span>Основной сценарий работает корректно</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" data-check="edge-cases">
+                    <span>Проверены некорректные и пограничные данные</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" data-check="secrets">
+                    <span>Секреты отсутствуют в репозитории</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" data-check="backup">
+                    <span>Предусмотрено восстановление важных данных</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" data-check="readme">
+                    <span>Подготовлена инструкция запуска</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" data-check="monitoring">
+                    <span>Предусмотрено обнаружение ошибок</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" data-check="feedback">
+                    <span>Есть канал обратной связи</span>
+                </label>
+
+            </div>
+
+            <div class="readiness-panel">
+
+                <div class="progress-ring" id="release-ring">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="ring-track"
+                                cx="60" cy="60" r="50"></circle>
+                        <circle class="ring-value"
+                                id="release-ring-value"
+                                cx="60" cy="60" r="50"></circle>
+                    </svg>
+
+                    <div class="ring-center">
+                        <strong id="release-percent">0%</strong>
+                        <span>Выполнено</span>
+                    </div>
+                </div>
+
+                <h3 id="release-status" aria-live="polite">
+                    Проверка не начата
+                </h3>
+
+                <p id="release-count">0 из 8 пунктов</p>
+
+                <button type="button" id="release-reset" class="secondary-button">
+                    Сбросить проверку
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="footnote">
+            Выполнение чек-листа не заменяет полноценное тестирование
+            и аудит безопасности.
+        </p>
+
+    </div>
+
+    <aside class="notes">
+        Отметки — самооценка, а не сертификат безопасности. Проверяйте фактические доказательства выполнения каждого пункта.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     29 — LEARNING ROADMAP
+======================================================= -->
+
+<section id="roadmap" data-chapter="practice" data-accent="blue">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">29 / LEARNING ROADMAP</div>
+        <h2>Путь <span class="gradient-text">Software Engineer</span></h2>
+
+        <div class="roadmap-grid">
+
+            <article class="roadmap-card fragment fade-up">
+                <span class="roadmap-number">01</span>
+                <h3>Programming</h3>
+                <p>Язык, алгоритмы, структуры данных.</p>
+            </article>
+
+            <article class="roadmap-card fragment fade-up">
+                <span class="roadmap-number">02</span>
+                <h3>Developer Tools</h3>
+                <p>Git, терминал, редактор, отладчик.</p>
+            </article>
+
+            <article class="roadmap-card fragment fade-up">
+                <span class="roadmap-number">03</span>
+                <h3>Platform</h3>
+                <p>Веб, мобильная или другая платформа.</p>
+            </article>
+
+            <article class="roadmap-card fragment fade-up">
+                <span class="roadmap-number">04</span>
+                <h3>Data & API</h3>
+                <p>Базы данных и взаимодействие систем.</p>
+            </article>
+
+            <article class="roadmap-card fragment fade-up">
+                <span class="roadmap-number">05</span>
+                <h3>Testing</h3>
+                <p>Проверки и диагностика ошибок.</p>
+            </article>
+
+            <article class="roadmap-card fragment fade-up">
+                <span class="roadmap-number">06</span>
+                <h3>Deployment</h3>
+                <p>Публикация, инфраструктура и бэкапы.</p>
+            </article>
+
+            <article class="roadmap-card fragment fade-up">
+                <span class="roadmap-number">07</span>
+                <h3>Security</h3>
+                <p>Основы защиты и сопровождения.</p>
+            </article>
+
+            <article class="roadmap-card fragment fade-up">
+                <span class="roadmap-number">08</span>
+                <h3>Specialization</h3>
+                <p>Углубление в выбранное направление.</p>
+            </article>
+
+        </div>
+
+        <div class="insight-banner">
+            <span class="insight-label">LEARNING STRATEGY</span>
+            <p>
+                Развивай широкое понимание инженерии
+                и глубокую экспертизу в выбранной области.
+            </p>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        Предложите учебный мини-проект, который включает Git, одну полезную функцию, тест и публикацию.
+    </aside>
+
+</section>
+
+<!-- ======================================================
+     30 — QUIZ AND CONCLUSION
+======================================================= -->
+
+<section id="quiz" data-chapter="final" data-accent="purple">
+
+    <div class="slide-content">
+
+        <div class="eyebrow">30 / KNOWLEDGE CHECK</div>
+        <h2>Проверь свои <span class="gradient-text">знания</span></h2>
+
+        <div class="quiz-container" id="quiz-container">
+
+            <div id="quiz-intro">
+
+                <h3>IT Roles Challenge</h3>
+
+                <p>
+                    Проверь понимание профессий,
+                    ответственности и организации IT-проектов.
+                </p>
+
+                <div class="quiz-meta">
+                    <span class="chip">10 вопросов</span>
+                    <span class="chip">Без ограничения времени</span>
+                    <span class="chip">Объяснение ответов</span>
+                </div>
+
+                <button type="button" id="quiz-start" class="primary-button">
+                    Начать викторину →
+                </button>
+
+            </div>
+
+            <div id="quiz-game" hidden>
+
+                <div class="quiz-header">
+                    <span id="quiz-question-number">Вопрос 1 / 10</span>
+                    <span id="quiz-score">Баллы: 0</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="quiz-progress"></div>
+                </div>
+
+                <h3 id="quiz-question"></h3>
+
+                <div id="quiz-options" class="quiz-options"></div>
+
+                <div id="quiz-feedback"
+                     class="quiz-feedback"
+                     aria-live="polite" hidden></div>
+
+                <button type="button" id="quiz-next"
+                        class="primary-button" disabled>
+                    Следующий вопрос →
+                </button>
+
+            </div>
+
+            <div id="quiz-result" hidden>
+
+                <span class="panel-label">CHALLENGE COMPLETE</span>
+                <h3 id="quiz-result-title">Результат</h3>
+                <strong id="quiz-result-score">0 / 10</strong>
+                <p id="quiz-result-message"></p>
+
+                <button type="button" id="quiz-restart" class="secondary-button">
+                    Пройти заново
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="final-summary">
+            <span>Зачем?</span>
+            <span>Что?</span>
+            <span>Как?</span>
+            <span>Работает ли?</span>
+            <span>Где живёт?</span>
+        </div>
+
+        <p class="final-message">
+            Понимай систему целиком. Развивай специализацию.
+            Проверяй результаты. Создавай полезные продукты.
+        </p>
+
+        <div class="source-reference">
+            <strong>Основной источник:</strong>
+            <span>«Карта шляп: кто что делает в IT-проектах».</span>
+            <span>8 страниц, разделы 0–14.</span>
+        </div>
+
+        <div class="control-row">
+            <button type="button" class="secondary-button" data-goto="home">
+                ↺ В начало
+            </button>
+            <button type="button" class="secondary-button" data-goto="agenda">
+                Оглавление
+            </button>
+            <button type="button" class="secondary-button" id="btn-glossary">
+                Словарь терминов
+            </button>
+        </div>
+
+    </div>
+
+    <aside class="notes">
+        После викторины вернитесь к темам, в которых возникли ошибки. Обсудите причины выбора ответа.
+    </aside>
+
+</section>
+
+</div>
+</main>
+
+<!-- ======================================================
+     GLOBAL FOOTER
+======================================================= -->
+
+<footer class="app-footer" id="app-footer">
+
+    <div class="footer-chapter">
+        <span class="status-dot"></span>
+        <span id="current-chapter">INTRODUCTION</span>
+    </div>
+
+    <div class="presentation-progress"
+         role="progressbar"
+         id="presentation-progress"
+         aria-label="Прогресс презентации"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0">
+
+        <div id="presentation-progress-fill"></div>
+
+    </div>
+
+    <div class="slide-navigation">
+
+        <button type="button" id="btn-prev" aria-label="Предыдущий слайд">
+            ←
+        </button>
+
+        <span id="slide-counter">01 / 30</span>
+
+        <button type="button" id="btn-next" aria-label="Следующий слайд">
+            →
+        </button>
+
+    </div>
+
+</footer>
+
+<!-- ======================================================
+     NAVIGATION DIALOG
+======================================================= -->
+
+<dialog id="navigation-dialog" class="app-dialog">
+
+    <div class="dialog-header">
+        <div>
+            <span class="panel-label">QUICK NAVIGATION</span>
+            <h2>Все слайды</h2>
+        </div>
+
+        <button type="button" class="close-button"
+                data-close-dialog="navigation-dialog"
+                aria-label="Закрыть">
+            ×
+        </button>
+    </div>
+
+    <nav id="navigation-list" class="navigation-list"></nav>
+
+</dialog>
+
+<!-- ======================================================
+     GLOSSARY DIALOG
+======================================================= -->
+
+<dialog id="glossary-dialog" class="app-dialog">
+
+    <div class="dialog-header">
+        <div>
+            <span class="panel-label">KNOWLEDGE BASE</span>
+            <h2>Словарь терминов</h2>
+        </div>
+
+        <button type="button" class="close-button"
+                data-close-dialog="glossary-dialog"
+                aria-label="Закрыть">
+            ×
+        </button>
+    </div>
+
+    <dl class="glossary-list">
+
+        <dt>MVP</dt>
+        <dd>Минимальная версия для проверки основной идеи продукта.</dd>
+
+        <dt>Backlog</dt>
+        <dd>Упорядоченный список задач и требований.</dd>
+
+        <dt>Roadmap</dt>
+        <dd>План основных направлений и этапов развития.</dd>
+
+        <dt>API</dt>
+        <dd>Интерфейс взаимодействия программных компонентов.</dd>
+
+        <dt>CI/CD</dt>
+        <dd>Автоматизация интеграции, проверки и доставки изменений.</dd>
+
+        <dt>IaC</dt>
+        <dd>Управление инфраструктурой через программные описания.</dd>
+
+        <dt>SLA</dt>
+        <dd>Соглашение об уровне предоставляемого сервиса.</dd>
+
+        <dt>SLO</dt>
+        <dd>Целевой показатель качества или надёжности сервиса.</dd>
+
+        <dt>Tech Debt</dt>
+        <dd>Будущие затраты, возникающие из-за компромиссных решений.</dd>
+
+        <dt>Stakeholder</dt>
+        <dd>Заинтересованная сторона проекта.</dd>
+
+        <dt>RAG</dt>
+        <dd>Генерация ответа с использованием найденной информации.</dd>
+
+        <dt>Observability</dt>
+        <dd>Возможность исследовать состояние системы по её сигналам.</dd>
+
+    </dl>
+
+</dialog>
+
+<!-- ======================================================
+     GLOBAL NOTIFICATION
+======================================================= -->
+
+<div id="toast-container"
+     class="toast-container"
+     role="status"
+     aria-live="polite"></div>
+
+<noscript>
+    Для интерактивных функций презентации необходимо включить JavaScript.
+</noscript>
+
+<script type="module" src="./js/logic.js"></script>
+
+</body>
+</html>
